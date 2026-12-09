@@ -28,6 +28,7 @@
       const b=document.createElement('button');b.className='mobile-action';
       b.textContent=page==='memory'&&raw==='‹'?'‹ 上一张':page==='memory'&&raw==='›'?'下一张 ›':labels[raw]||raw;
       b.disabled=source.disabled;b.setAttribute('aria-label',b.textContent);
+      const pressed=source.getAttribute('aria-pressed');if(pressed==='true'||pressed==='false')b.setAttribute('aria-pressed',pressed);b.dataset.current=source.dataset.current||'';
       b.onclick=()=>{if(!source.disabled)source.click()};dock.append(b);
     }
   }

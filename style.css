@@ -78,3 +78,18 @@ dialog{width:min(880px,92vw,calc((100dvh - 150px)*1.5));max-height:calc(100dvh -
  .egg-notes{left:8%;top:13%;width:84%;height:72%;padding-right:2%}
  #mobile-actions[data-page="ending"] .mobile-action{grid-column:auto}
 }
+
+/* Cake sprites share one baseline and are drawn directly onto the kitchen plate. */
+#game[data-page="cake"] .cake-work{left:31.5%;top:29.5%;width:37%;height:49%;border:0;border-radius:0;background:none;box-shadow:none;display:block;pointer-events:none}
+.cake-art{position:absolute;inset:0;background-image:url("assets/cake-stage-sheet.png");background-size:300% 200%;background-repeat:no-repeat;image-rendering:pixelated}
+.cake-empty{position:absolute;left:35%;top:60%;width:30%;text-align:center;color:#c994d3;font-size:3cqw;opacity:.7}
+#game[data-page="cake"] .step-label{left:36%!important;top:29.7%!important;width:28%!important;border:0;background:none;border-radius:0;padding:0;font-size:1.05cqw;letter-spacing:.1em;color:#9662b2;text-shadow:0 1px #fff9;pointer-events:none}
+.cake-settle{animation:cakeSettle .4s cubic-bezier(.2,.7,.3,1)}
+.ingredient-choice.is-next:before{content:"";position:absolute;inset:-3px;border:3px solid #fff1cf;border-radius:12px;box-shadow:0 0 0 2px #df9bbd,0 0 16px #fff4baaa;pointer-events:none}
+.ingredient-choice.is-done:before{content:"✓";position:absolute;right:4%;top:2%;width:1.8cqw;height:1.8cqw;background:#fff8ed;color:#ad67b1;border:1px solid #d398cf;border-radius:50%;display:grid;place-items:center;font-size:1.3cqw;pointer-events:none}
+@keyframes cakeSettle{from{opacity:.55;transform:translateY(-9px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px) and (orientation:portrait){#game[data-page="cake"] .step-label{font-size:1.8cqw}}
+@media(prefers-reduced-motion:reduce){.cake-settle{animation:none}}
+
+.mobile-action[data-current="true"]{border-color:#d297b0;box-shadow:0 0 0 2px #fff1cf,0 3px 0 #c493d5}
+.mobile-action[aria-pressed="true"]:after{content:" ✓";color:#a66aaf}
